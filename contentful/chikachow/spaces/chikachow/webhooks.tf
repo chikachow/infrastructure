@@ -19,7 +19,10 @@ resource "contentful_webhook" "test" {
   }
   name     = "test"
   space_id = local.space_id
-  topics   = ["Entry.publish", "Entry.unpublish"]
+  topics = [
+    "Entry.publish",
+    "Entry.unpublish",
+  ]
   transformation = {
     content_type           = "application/vnd.contentful.management.v1+json; charset=utf-8"
     include_content_length = true

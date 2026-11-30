@@ -37,8 +37,10 @@ resource "contentful_taxonomy_concept" "round_tables" {
   alt_labels = {
     en-US = []
   }
-  broader_concept_ids = [contentful_taxonomy_concept.tables.concept_id]
-  concept_id          = "roundTables"
+  broader_concept_ids = [
+    contentful_taxonomy_concept.tables.concept_id,
+  ]
+  concept_id = "roundTables"
   definition = {
     en-US = ""
   }
@@ -72,8 +74,10 @@ resource "contentful_taxonomy_concept" "sofas" {
   alt_labels = {
     en-US = []
   }
-  broader_concept_ids = [contentful_taxonomy_concept.living_room_furniture.concept_id]
-  concept_id          = "sofas"
+  broader_concept_ids = [
+    contentful_taxonomy_concept.living_room_furniture.concept_id,
+  ]
+  concept_id = "sofas"
   definition = {
     en-US = ""
   }
@@ -107,8 +111,10 @@ resource "contentful_taxonomy_concept" "square_tables" {
   alt_labels = {
     en-US = []
   }
-  broader_concept_ids = [contentful_taxonomy_concept.tables.concept_id]
-  concept_id          = "squareTables"
+  broader_concept_ids = [
+    contentful_taxonomy_concept.tables.concept_id,
+  ]
+  concept_id = "squareTables"
   definition = {
     en-US = ""
   }
@@ -142,8 +148,10 @@ resource "contentful_taxonomy_concept" "tables" {
   alt_labels = {
     en-US = []
   }
-  broader_concept_ids = [contentful_taxonomy_concept.living_room_furniture.concept_id]
-  concept_id          = "tables"
+  broader_concept_ids = [
+    contentful_taxonomy_concept.living_room_furniture.concept_id,
+  ]
+  concept_id = "tables"
   definition = {
     en-US = ""
   }
