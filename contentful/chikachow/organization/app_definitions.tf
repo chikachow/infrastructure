@@ -1,16 +1,24 @@
 resource "contentful_app_definition" "foo" {
+  organization_id = local.organization_id
+
+  name = "Foo"
+  src  = "http://localhost"
+
   locations = [
     {
       location = "app-config"
     },
   ]
-  name            = "Foo"
-  organization_id = local.organization_id
-  parameters      = {}
-  src             = "http://localhost"
+
+  parameters = {}
 }
 
 resource "contentful_app_definition" "page_routing_research_local_diagnostic" {
+  organization_id = local.organization_id
+
+  name = "Page Routing Research (local diagnostic)"
+  src  = "http://localhost:5173/index.html"
+
   locations = [
     {
       location = "page"
@@ -20,17 +28,16 @@ resource "contentful_app_definition" "page_routing_research_local_diagnostic" {
       }
     },
   ]
-  name            = "Page Routing Research (local diagnostic)"
-  organization_id = local.organization_id
+
   parameters = {
     installation = [
       {
-        id       = "appBaseUrlTemplate"
-        name     = "Verified app root URL template"
+        id   = "appBaseUrlTemplate"
+        name = "Verified app root URL template"
+        type = "Symbol"
+
         required = true
-        type     = "Symbol"
       },
     ]
   }
-  src = "http://localhost:5173/index.html"
 }

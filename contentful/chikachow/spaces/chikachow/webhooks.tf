@@ -1,5 +1,13 @@
 resource "contentful_webhook" "test" {
+  space_id = local.space_id
+
+  name   = "test"
   active = false
+
+  topics = [
+    "Entry.publish",
+    "Entry.unpublish",
+  ]
   filters = [
     {
       equals = {
@@ -8,6 +16,8 @@ resource "contentful_webhook" "test" {
       }
     },
   ]
+
+  url = "https://example.org/webhook"
   headers = {
     X-Contentful-Secret = {
       secret = true
@@ -16,15 +26,8 @@ resource "contentful_webhook" "test" {
       value = "test"
     }
   }
-  name     = "test"
-  space_id = local.space_id
-  topics = [
-    "Entry.publish",
-    "Entry.unpublish",
-  ]
   transformation = {
     content_type           = "application/vnd.contentful.management.v1+json; charset=utf-8"
     include_content_length = true
   }
-  url = "https://example.org/webhook"
 }

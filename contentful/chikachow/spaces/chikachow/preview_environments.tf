@@ -1,4 +1,10 @@
 resource "contentful_preview_environment" "demo" {
+  space_id               = local.space_id
+  preview_environment_id = "033PePcUPIajfKBCTyDJHG"
+
+  name        = "demo"
+  description = "hi"
+
   content_type_configurations = {
     author = {
       url = "https://example.org/{env_id}/{entry.sys.id}"
@@ -10,8 +16,4 @@ resource "contentful_preview_environment" "demo" {
       url = "https://example.org/{env_id}/{entry.sys.id}"
     }
   }
-  description            = "hi"
-  name                   = "demo"
-  preview_environment_id = "033PePcUPIajfKBCTyDJHG"
-  space_id               = local.space_id
 }

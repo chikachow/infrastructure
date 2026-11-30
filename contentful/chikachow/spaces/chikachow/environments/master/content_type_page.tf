@@ -1,36 +1,46 @@
 resource "contentful_content_type" "page" {
-  content_type_id = "page"
-  description     = ""
-  display_field   = "title"
+  space_id        = local.space_id
   environment_id  = local.environment_id
+  content_type_id = "page"
+
+  name          = "Page"
+  description   = ""
+  display_field = "title"
+
   fields = [
     {
+      id   = "title"
+      name = "Title"
+      type = "Symbol"
+
+      required  = true
+      localized = false
+
       default_value = jsonencode({
         en-AU = "title"
       })
-      id        = "title"
-      localized = false
-      name      = "Title"
-      required  = true
-      type      = "Symbol"
     },
     {
-      id        = "slug"
-      localized = false
-      name      = "Slug"
+      id   = "slug"
+      name = "Slug"
+      type = "Symbol"
+
       required  = true
-      type      = "Symbol"
+      localized = false
+
       validations = [
         jsonencode({ unique = true }),
       ]
     },
     {
       id        = "author"
-      link_type = "Entry"
-      localized = false
       name      = "Author"
-      required  = false
       type      = "Link"
+      link_type = "Entry"
+
+      required  = false
+      localized = false
+
       validations = [
         jsonencode({
           linkContentType = [
@@ -40,11 +50,13 @@ resource "contentful_content_type" "page" {
       ]
     },
     {
-      id        = "body"
-      localized = false
-      name      = "Body"
+      id   = "body"
+      name = "Body"
+      type = "RichText"
+
       required  = false
-      type      = "RichText"
+      localized = false
+
       validations = [
         jsonencode({
           enabledMarks = [
@@ -84,46 +96,57 @@ resource "contentful_content_type" "page" {
       ]
     },
   ]
-  name     = "Page"
-  space_id = local.space_id
 }
 
 resource "contentful_editor_interface" "page" {
+  space_id        = local.space_id
+  environment_id  = local.environment_id
   content_type_id = contentful_content_type.page.content_type_id
+
   controls = [
     {
-      field_id         = "title"
-      widget_id        = "singleLine"
+      field_id = "title"
+
       widget_namespace = "builtin"
+      widget_id        = "singleLine"
     },
     {
-      field_id         = "slug"
-      widget_id        = "slugEditor"
+      field_id = "slug"
+
       widget_namespace = "builtin"
+      widget_id        = "slugEditor"
     },
     {
       field_id = "author"
+
+      widget_namespace = "builtin"
+      widget_id        = "entryCardEditor"
+
       settings = jsonencode({
         showCreateEntityAction = false
         showLinkEntityAction   = true
       })
-      widget_id        = "entryCardEditor"
-      widget_namespace = "builtin"
     },
     {
-      field_id         = "body"
-      widget_id        = "richTextEditor"
+      field_id = "body"
+
       widget_namespace = "builtin"
+      widget_id        = "richTextEditor"
     },
   ]
+
   editor_layout = [
     {
       group = {
         group_id = "content"
+        name     = "Content"
+
         items = [
           {
             group = {
               group_id = "meta"
+              name     = "Meta"
+
               items = [
                 {
                   field = {
@@ -136,7 +159,6 @@ resource "contentful_editor_interface" "page" {
                   }
                 },
               ]
-              name = "Meta"
             }
           },
           {
@@ -150,26 +172,26 @@ resource "contentful_editor_interface" "page" {
             }
           },
         ]
-        name = "Content"
       }
     },
   ]
-  environment_id = local.environment_id
   group_controls = [
     {
-      group_id         = "content"
-      widget_id        = "topLevelTab"
+      group_id = "content"
+
       widget_namespace = "builtin"
+      widget_id        = "topLevelTab"
     },
     {
       group_id = "meta"
+
+      widget_namespace = "builtin"
+      widget_id        = "fieldset"
+
       settings = jsonencode({
         collapsedByDefault = false
         helpText           = ""
       })
-      widget_id        = "fieldset"
-      widget_namespace = "builtin"
     },
   ]
-  space_id = local.space_id
 }
