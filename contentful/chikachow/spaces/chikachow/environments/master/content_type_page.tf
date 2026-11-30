@@ -8,21 +8,16 @@ resource "contentful_content_type" "page" {
       default_value = jsonencode({
         en-AU = "title"
       })
-      disabled    = false
-      id          = "title"
-      localized   = false
-      name        = "Title"
-      omitted     = false
-      required    = true
-      type        = "Symbol"
-      validations = []
+      id        = "title"
+      localized = false
+      name      = "Title"
+      required  = true
+      type      = "Symbol"
     },
     {
-      disabled  = false
       id        = "slug"
       localized = false
       name      = "Slug"
-      omitted   = false
       required  = true
       type      = "Symbol"
       validations = [
@@ -30,12 +25,10 @@ resource "contentful_content_type" "page" {
       ]
     },
     {
-      disabled  = false
       id        = "author"
       link_type = "Entry"
       localized = false
       name      = "Author"
-      omitted   = false
       required  = false
       type      = "Link"
       validations = [
@@ -47,11 +40,9 @@ resource "contentful_content_type" "page" {
       ]
     },
     {
-      disabled  = false
       id        = "body"
       localized = false
       name      = "Body"
-      omitted   = false
       required  = false
       type      = "RichText"
       validations = [

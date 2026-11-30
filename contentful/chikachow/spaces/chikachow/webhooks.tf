@@ -13,8 +13,7 @@ resource "contentful_webhook" "test" {
       secret = true
     }
     X-Contentful-Test = {
-      secret = false
-      value  = "test"
+      value = "test"
     }
   }
   name     = "test"

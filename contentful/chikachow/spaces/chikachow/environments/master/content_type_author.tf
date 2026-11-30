@@ -5,32 +5,24 @@ resource "contentful_content_type" "author" {
   environment_id  = local.environment_id
   fields = [
     {
-      disabled    = false
-      id          = "name"
-      localized   = false
-      name        = "Name"
-      omitted     = false
-      required    = true
-      type        = "Symbol"
-      validations = []
+      id        = "name"
+      localized = false
+      name      = "Name"
+      required  = true
+      type      = "Symbol"
     },
     {
-      disabled    = false
-      id          = "avatar"
-      link_type   = "Asset"
-      localized   = false
-      name        = "Avatar"
-      omitted     = false
-      required    = false
-      type        = "Link"
-      validations = []
+      id        = "avatar"
+      link_type = "Asset"
+      localized = false
+      name      = "Avatar"
+      required  = false
+      type      = "Link"
     },
     {
-      disabled  = false
       id        = "blurb"
       localized = false
       name      = "Blurb"
-      omitted   = false
       required  = false
       type      = "RichText"
       validations = [

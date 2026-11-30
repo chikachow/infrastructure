@@ -8,14 +8,11 @@ resource "contentful_content_type" "metadatatest" {
       default_value = jsonencode({
         en-AU = "Default Title"
       })
-      disabled    = false
-      id          = "title"
-      localized   = true
-      name        = "Title"
-      omitted     = false
-      required    = true
-      type        = "Symbol"
-      validations = []
+      id        = "title"
+      localized = true
+      name      = "Title"
+      required  = true
+      type      = "Symbol"
     },
   ]
   metadata = {
