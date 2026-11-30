@@ -5,7 +5,9 @@ run "default_ruleset_configuration" {
 
   variables {
     repository = "example"
-    name       = "Required checks"
+
+    name = "Required checks"
+
     required_status_checks = {
       build = 15368
       test  = 15369

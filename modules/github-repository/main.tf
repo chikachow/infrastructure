@@ -5,6 +5,7 @@ locals {
     var.security_and_analysis.secret_scanning_push_protection == true ? true :
     local.default_security_and_analysis_enabled
   )
+
   effective_security_and_analysis = {
     advanced_security                     = var.security_and_analysis.advanced_security
     secret_scanning                       = local.effective_secret_scanning
@@ -27,31 +28,33 @@ resource "github_repository" "this" {
   name         = var.name
   description  = var.description
   homepage_url = var.homepage_url
+  topics       = var.topics
   visibility   = var.visibility
-  archived     = var.lifecycle_state == "archived"
 
   has_issues      = var.has_issues
   has_projects    = var.has_projects
   has_wiki        = var.has_wiki
   has_discussions = var.has_discussions
 
-  allow_merge_commit = var.allow_merge_commit
-  allow_squash_merge = var.allow_squash_merge
-  allow_rebase_merge = var.allow_rebase_merge
-  allow_auto_merge   = var.allow_auto_merge
+  allow_forking = var.allow_forking
+  is_template   = false
 
-  allow_update_branch         = var.allow_update_branch
-  allow_forking               = var.allow_forking
-  archive_on_destroy          = var.lifecycle_state != "retiring"
-  delete_branch_on_merge      = var.delete_branch_on_merge
-  is_template                 = false
-  web_commit_signoff_required = false
-  merge_commit_message        = var.merge_commit_message
+  allow_merge_commit     = var.allow_merge_commit
+  allow_squash_merge     = var.allow_squash_merge
+  allow_rebase_merge     = var.allow_rebase_merge
+  allow_auto_merge       = var.allow_auto_merge
+  allow_update_branch    = var.allow_update_branch
+  delete_branch_on_merge = var.delete_branch_on_merge
+
   merge_commit_title          = var.merge_commit_title
-  squash_merge_commit_message = var.squash_merge_commit_message
+  merge_commit_message        = var.merge_commit_message
   squash_merge_commit_title   = var.squash_merge_commit_title
+  squash_merge_commit_message = var.squash_merge_commit_message
 
-  topics = var.topics
+  web_commit_signoff_required = false
+
+  archived           = var.lifecycle_state == "archived"
+  archive_on_destroy = var.lifecycle_state != "retiring"
 
   dynamic "security_and_analysis" {
     for_each = local.manage_security_and_analysis ? [true] : []
@@ -120,7 +123,8 @@ resource "github_repository_dependabot_security_updates" "this" {
   count = var.dependabot_security_updates_enabled == null ? 0 : 1
 
   repository = github_repository.this.name
-  enabled    = var.dependabot_security_updates_enabled
+
+  enabled = var.dependabot_security_updates_enabled
 
   depends_on = [github_repository_vulnerability_alerts.this]
 }
@@ -129,5 +133,6 @@ resource "github_repository_vulnerability_alerts" "this" {
   count = var.vulnerability_alerts_enabled == null ? 0 : 1
 
   repository = github_repository.this.name
-  enabled    = var.vulnerability_alerts_enabled
+
+  enabled = var.vulnerability_alerts_enabled
 }

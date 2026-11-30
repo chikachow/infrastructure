@@ -1,18 +1,21 @@
 variable "repository" {
   description = "Repository name."
-  type        = string
+
+  type = string
 }
 
 variable "name" {
   description = "Ruleset name."
-  type        = string
-  default     = "Protect default branch"
+
+  type    = string
+  default = "Protect default branch"
 }
 
 variable "enforcement" {
   description = "Ruleset enforcement level."
-  type        = string
-  default     = "active"
+
+  type    = string
+  default = "active"
 
   validation {
     condition     = contains(["active", "disabled", "evaluate"], var.enforcement)
@@ -22,6 +25,7 @@ variable "enforcement" {
 
 variable "bypass_actors" {
   description = "Ruleset bypass actors."
+
   type = list(object({
     actor_id    = number
     actor_type  = string
@@ -32,12 +36,14 @@ variable "bypass_actors" {
 
 variable "ref_include" {
   description = "Ref name include patterns."
-  type        = list(string)
-  default     = ["~DEFAULT_BRANCH"]
+
+  type    = list(string)
+  default = ["~DEFAULT_BRANCH"]
 }
 
 variable "ref_exclude" {
   description = "Ref name exclude patterns."
-  type        = list(string)
-  default     = []
+
+  type    = list(string)
+  default = []
 }
