@@ -1,8 +1,9 @@
 module "github_app_token_broker_repository" {
   source = "../../modules/github-repository"
 
-  name           = "github-app-token-broker"
-  visibility     = "public"
+  name       = "github-app-token-broker"
+  visibility = "public"
+
   default_branch = "main"
 
   manage_security_and_analysis        = false
@@ -20,7 +21,8 @@ module "github_app_token_broker_ruleset_ci" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.github_app_token_broker_repository.name
-  name       = "ci"
+
+  name = "ci"
 
   required_status_checks = {
     ci = local.github_actions_integration_id

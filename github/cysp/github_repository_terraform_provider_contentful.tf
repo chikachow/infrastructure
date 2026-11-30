@@ -1,15 +1,16 @@
 module "terraform_provider_contentful_repository" {
   source = "../../modules/github-repository"
 
-  name       = "terraform-provider-contentful"
-  visibility = "public"
-
+  name         = "terraform-provider-contentful"
   homepage_url = "https://registry.terraform.io/providers/cysp/contentful/latest"
-  has_issues   = true
+  visibility   = "public"
+
+  has_issues = true
 }
 
 resource "github_actions_repository_permissions" "terraform_provider_contentful" {
-  repository           = module.terraform_provider_contentful_repository.name
+  repository = module.terraform_provider_contentful_repository.name
+
   enabled              = true
   allowed_actions      = "all"
   sha_pinning_required = true
@@ -25,31 +26,37 @@ module "terraform_provider_contentful_status_rulesets" {
   for_each = {
     require_ci = {
       name = "Require CI"
-      bypass_actors = [
-        local.github_repository_role_maintain_pull_request_bypass_actor,
-      ]
+
       required_status_checks = {
         ci = local.github_actions_integration_id
       }
-    }
-    require_test_coverage = {
-      name = "Require test coverage"
+
       bypass_actors = [
         local.github_repository_role_maintain_pull_request_bypass_actor,
       ]
+    }
+    require_test_coverage = {
+      name = "Require test coverage"
+
       required_status_checks = {
         "codecov/project" = local.codecov_integration_id
       }
+
+      bypass_actors = [
+        local.github_repository_role_maintain_pull_request_bypass_actor,
+      ]
     }
   }
 
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.terraform_provider_contentful_repository.name
-  name       = each.value.name
 
-  bypass_actors          = try(each.value.bypass_actors, [])
+  name = each.value.name
+
   required_status_checks = each.value.required_status_checks
+
+  bypass_actors = try(each.value.bypass_actors, [])
 }
 
 module "terraform_provider_contentful_ruleset_require_codeql" {
@@ -68,7 +75,8 @@ resource "github_actions_variable" "terraform_provider_contentful" {
 
   repository    = module.terraform_provider_contentful_repository.name
   variable_name = each.key
-  value         = each.value
+
+  value = each.value
 }
 
 module "terraform_provider_contentful_ruleset_require_pull_request" {
@@ -81,15 +89,18 @@ module "terraform_provider_contentful_ruleset_protect_release_tags" {
   source = "../../modules/github-repository-ruleset-protect-release-tags"
 
   repository = module.terraform_provider_contentful_repository.name
+
   bypass_actors = [
     {
-      actor_id    = 742696
-      actor_type  = "User"
+      actor_id   = 742696
+      actor_type = "User"
+
       bypass_mode = "always"
     },
     {
-      actor_id    = local.cyspbot_releaser_github_app_id
-      actor_type  = "Integration"
+      actor_id   = local.cyspbot_releaser_github_app_id
+      actor_type = "Integration"
+
       bypass_mode = "always"
     },
   ]
@@ -98,8 +109,9 @@ module "terraform_provider_contentful_ruleset_protect_release_tags" {
 resource "github_repository_environment" "terraform_provider_contentful_release" {
   for_each = toset(["release", "release-preparation"])
 
-  repository        = module.terraform_provider_contentful_repository.name
-  environment       = each.key
+  repository  = module.terraform_provider_contentful_repository.name
+  environment = each.key
+
   can_admins_bypass = false
 
   deployment_branch_policy {
@@ -111,12 +123,14 @@ resource "github_repository_environment" "terraform_provider_contentful_release"
 resource "github_repository_environment_deployment_policy" "terraform_provider_contentful_release" {
   repository  = module.terraform_provider_contentful_repository.name
   environment = github_repository_environment.terraform_provider_contentful_release["release"].environment
+
   tag_pattern = "v*"
 }
 
 resource "github_repository_environment_deployment_policy" "terraform_provider_contentful_release_preparation" {
-  repository     = module.terraform_provider_contentful_repository.name
-  environment    = github_repository_environment.terraform_provider_contentful_release["release-preparation"].environment
+  repository  = module.terraform_provider_contentful_repository.name
+  environment = github_repository_environment.terraform_provider_contentful_release["release-preparation"].environment
+
   branch_pattern = "main"
 }
 

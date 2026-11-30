@@ -6,7 +6,8 @@ module "graphql_schema_registry_repository" {
 }
 
 resource "github_actions_repository_permissions" "graphql_schema_registry" {
-  repository           = module.graphql_schema_registry_repository.name
+  repository = module.graphql_schema_registry_repository.name
+
   enabled              = true
   allowed_actions      = "all"
   sha_pinning_required = true
@@ -35,11 +36,12 @@ resource "github_repository_ruleset" "graphql_schema_registry_require_pull_reque
 
   rules {
     pull_request {
-      allowed_merge_methods             = ["rebase", "merge", "squash"]
-      dismiss_stale_reviews_on_push     = false
+      allowed_merge_methods = ["rebase", "merge", "squash"]
+
+      required_approving_review_count   = 0
       require_code_owner_review         = false
       require_last_push_approval        = false
-      required_approving_review_count   = 0
+      dismiss_stale_reviews_on_push     = false
       required_review_thread_resolution = true
     }
 
@@ -68,6 +70,7 @@ module "graphql_schema_registry_status_rulesets" {
   for_each = {
     require_generated_code = {
       name = "Require generated code"
+
       required_status_checks = {
         "fastify-openapi-generated / fastify-openapi-generated" = local.github_actions_integration_id
         "drizzle-schema / drizzle-schema"                       = local.github_actions_integration_id
@@ -75,6 +78,7 @@ module "graphql_schema_registry_status_rulesets" {
     }
     require_passing_tests = {
       name = "Require passing tests"
+
       required_status_checks = {
         "test / unit"           = local.github_actions_integration_id
         "test / integration"    = local.github_actions_integration_id
@@ -86,10 +90,12 @@ module "graphql_schema_registry_status_rulesets" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.graphql_schema_registry_repository.name
-  name       = each.value.name
 
-  bypass_actors          = try(each.value.bypass_actors, [])
+  name = each.value.name
+
   required_status_checks = each.value.required_status_checks
+
+  bypass_actors = try(each.value.bypass_actors, [])
 }
 
 resource "github_actions_variable" "graphql_schema_registry" {
@@ -104,7 +110,8 @@ resource "github_actions_variable" "graphql_schema_registry" {
 
   repository    = module.graphql_schema_registry_repository.name
   variable_name = each.key
-  value         = each.value
+
+  value = each.value
 }
 
 module "graphql_schema_registry_ruleset_require_codeql" {

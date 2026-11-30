@@ -19,12 +19,14 @@ module "infrastructure_status_rulesets" {
   for_each = {
     tflint = {
       name = "tflint"
+
       required_status_checks = {
         tflint = local.github_actions_integration_id
       }
     }
     atlantis_apply = {
       name = "atlantis/apply"
+
       required_status_checks = {
         "atlantis/apply" = local.atlantis_integration_id
       }
@@ -34,10 +36,12 @@ module "infrastructure_status_rulesets" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.infrastructure_repository.name
-  name       = each.value.name
 
-  bypass_actors          = try(each.value.bypass_actors, [])
+  name = each.value.name
+
   required_status_checks = each.value.required_status_checks
+
+  bypass_actors = try(each.value.bypass_actors, [])
 }
 
 module "infrastructure_ruleset_require_pull_request" {

@@ -1,8 +1,9 @@
 module "cloudflare_workload_identity_repository" {
   source = "../../modules/github-repository"
 
-  name           = "cloudflare-workload-identity"
-  visibility     = "public"
+  name       = "cloudflare-workload-identity"
+  visibility = "public"
+
   default_branch = null
 
   manage_security_and_analysis        = false
@@ -20,7 +21,8 @@ module "cloudflare_workload_identity_ruleset_ci" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.cloudflare_workload_identity_repository.name
-  name       = "ci"
+
+  name = "ci"
 
   required_status_checks = {
     ci = local.github_actions_integration_id

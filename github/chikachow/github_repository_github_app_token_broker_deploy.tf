@@ -21,15 +21,16 @@ module "github_app_token_broker_deploy_ruleset_require_pull_request" {
 
   repository = module.github_app_token_broker_deploy_repository.name
 
-  required_review_thread_resolution = true
   required_approving_review_count   = 0
+  required_review_thread_resolution = true
 }
 
 module "github_app_token_broker_deploy_ruleset_required_status_checks" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.github_app_token_broker_deploy_repository.name
-  name       = "Required status checks"
+
+  name = "Required status checks"
 
   required_status_checks = {
     ci = local.github_actions_integration_id
@@ -47,7 +48,8 @@ resource "github_repository_environment" "github_app_token_broker_deploy_product
 }
 
 resource "github_repository_environment_deployment_policy" "github_app_token_broker_deploy_production_main" {
-  repository     = module.github_app_token_broker_deploy_repository.name
-  environment    = github_repository_environment.github_app_token_broker_deploy_production.environment
+  repository  = module.github_app_token_broker_deploy_repository.name
+  environment = github_repository_environment.github_app_token_broker_deploy_production.environment
+
   branch_pattern = "main"
 }

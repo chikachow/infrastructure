@@ -1,8 +1,9 @@
 module "selvedge_repository" {
   source = "../../modules/github-repository"
 
-  name           = "selvedge"
-  visibility     = "public"
+  name       = "selvedge"
+  visibility = "public"
+
   default_branch = null
 
   manage_security_and_analysis        = false
@@ -20,7 +21,8 @@ module "selvedge_ruleset_ci" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.selvedge_repository.name
-  name       = "ci"
+
+  name = "ci"
 
   required_status_checks = {
     ci = local.github_actions_integration_id

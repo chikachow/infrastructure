@@ -19,7 +19,8 @@ module "cyspbot_ruleset_ci" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.cyspbot_repository.name
-  name       = "ci"
+
+  name = "ci"
 
   required_status_checks = {
     ci                = local.github_actions_integration_id

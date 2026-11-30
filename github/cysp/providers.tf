@@ -1,5 +1,6 @@
 provider "github" {
-  owner         = local.github_owner
+  owner = local.github_owner
+
   legacy_client = false
 
   dynamic "app_auth" {
@@ -8,6 +9,7 @@ provider "github" {
     content {
       id              = var.cysp_terraform_github_app_id
       installation_id = var.cysp_terraform_github_app_installation_id
+
       pem_file = (
         local.terraform_github_app_pem_file_provided
         ? var.cysp_terraform_github_app_pem_file
