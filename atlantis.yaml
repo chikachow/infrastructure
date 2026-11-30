@@ -25,3 +25,27 @@ projects:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../../atlantis.yaml"
+  - dir: contentful/chikachow/organization
+    autoplan:
+      when_modified:
+        - "*.tf*"
+        - ".terraform.lock.hcl"
+        - "../../../atlantis.yaml"
+  - dir: contentful/chikachow/spaces/chikachow
+    autoplan:
+      when_modified:
+        - "*.tf*"
+        - ".terraform.lock.hcl"
+        - "../../../../atlantis.yaml"
+  - dir: contentful/chikachow/spaces/chikachow/environments/master
+    autoplan:
+      when_modified:
+        - "*.tf*"
+        - ".terraform.lock.hcl"
+        - "../../../../../../atlantis.yaml"
+  - dir: contentful/chikachow/spaces/chikachow/environments/test
+    autoplan:
+      when_modified:
+        - "*.tf*"
+        - ".terraform.lock.hcl"
+        - "../../../../../../atlantis.yaml"
