@@ -7,42 +7,49 @@ projects:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../atlantis.yaml"
+
   - dir: github/cysp
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../atlantis.yaml"
+
   - dir: cloudflare/chikachow/account
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../atlantis.yaml"
+
   - dir: cloudflare/chikachow/zones/chikachow-org
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../../atlantis.yaml"
+
   - dir: contentful/chikachow/organization
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../atlantis.yaml"
+
   - dir: contentful/chikachow/spaces/chikachow
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../../atlantis.yaml"
+
   - dir: contentful/chikachow/spaces/chikachow/environments/master
     autoplan:
       when_modified:
         - "*.tf*"
         - ".terraform.lock.hcl"
         - "../../../../../../atlantis.yaml"
+
   - dir: contentful/chikachow/spaces/chikachow/environments/test
     autoplan:
       when_modified:
