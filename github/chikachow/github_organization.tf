@@ -10,16 +10,18 @@ resource "github_organization_settings" "chikachow" {
   members_can_create_public_repositories   = false
   members_can_create_private_repositories  = false
   members_can_create_internal_repositories = false
-  members_can_create_pages                 = false
-  members_can_create_public_pages          = false
-  members_can_create_private_pages         = false
   members_can_fork_private_repositories    = false
+
+  members_can_create_pages         = false
+  members_can_create_public_pages  = false
+  members_can_create_private_pages = false
 
   web_commit_signoff_required = false
 }
 
 resource "github_actions_organization_permissions" "chikachow" {
   enabled_repositories = "all"
+
   allowed_actions      = "all"
   sha_pinning_required = true
 }

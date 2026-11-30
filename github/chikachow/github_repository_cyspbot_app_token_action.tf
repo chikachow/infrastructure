@@ -4,7 +4,8 @@ module "cyspbot_app_token_action_repository" {
   name       = "cyspbot-app-token-action"
   visibility = "public"
 
-  has_issues    = true
+  has_issues = true
+
   allow_forking = true
 
   manage_security_and_analysis        = false
@@ -22,7 +23,8 @@ module "cyspbot_app_token_action_ruleset_require_pull_request" {
   source = "../../modules/github-repository-ruleset-require-pull-request"
 
   repository = module.cyspbot_app_token_action_repository.name
-  name       = "Require PR"
+
+  name = "Require PR"
 
   depends_on = [
     module.cyspbot_app_token_action_ruleset_required_status_checks,
@@ -33,7 +35,8 @@ module "cyspbot_app_token_action_ruleset_required_status_checks" {
   source = "../../modules/github-repository-ruleset-required-status-checks"
 
   repository = module.cyspbot_app_token_action_repository.name
-  name       = "Require status checks"
+
+  name = "Require status checks"
 
   required_status_checks = {
     check      = local.github_actions_integration_id

@@ -8,7 +8,8 @@ module "terraform_provider_typesense_repository" {
 }
 
 resource "github_actions_repository_permissions" "terraform_provider_typesense" {
-  repository           = module.terraform_provider_typesense_repository.name
+  repository = module.terraform_provider_typesense_repository.name
+
   enabled              = true
   allowed_actions      = "all"
   sha_pinning_required = true
@@ -34,11 +35,12 @@ resource "github_repository_ruleset" "terraform_provider_typesense_main" {
     non_fast_forward = true
 
     pull_request {
-      allowed_merge_methods             = ["merge", "squash", "rebase"]
-      dismiss_stale_reviews_on_push     = false
+      allowed_merge_methods = ["merge", "squash", "rebase"]
+
+      required_approving_review_count   = 0
       require_code_owner_review         = false
       require_last_push_approval        = false
-      required_approving_review_count   = 0
+      dismiss_stale_reviews_on_push     = false
       required_review_thread_resolution = true
     }
 
@@ -67,22 +69,26 @@ module "terraform_provider_typesense_ruleset_require_codeql" {
 resource "github_actions_variable" "terraform_provider_typesense_cyspbot_app_id" {
   repository    = module.terraform_provider_typesense_repository.name
   variable_name = "CYSPBOT_APP_ID"
-  value         = local.cyspbot_github_app_id
+
+  value = local.cyspbot_github_app_id
 }
 
 module "terraform_provider_typesense_ruleset_protect_release_tags" {
   source = "../../modules/github-repository-ruleset-protect-release-tags"
 
   repository = module.terraform_provider_typesense_repository.name
+
   bypass_actors = [
     {
-      actor_id    = 742696
-      actor_type  = "User"
+      actor_id   = 742696
+      actor_type = "User"
+
       bypass_mode = "always"
     },
     {
-      actor_id    = local.cyspbot_releaser_github_app_id
-      actor_type  = "Integration"
+      actor_id   = local.cyspbot_releaser_github_app_id
+      actor_type = "Integration"
+
       bypass_mode = "always"
     },
   ]
@@ -91,8 +97,9 @@ module "terraform_provider_typesense_ruleset_protect_release_tags" {
 resource "github_repository_environment" "terraform_provider_typesense_release" {
   for_each = toset(["release", "release-preparation"])
 
-  repository        = module.terraform_provider_typesense_repository.name
-  environment       = each.key
+  repository  = module.terraform_provider_typesense_repository.name
+  environment = each.key
+
   can_admins_bypass = false
 
   deployment_branch_policy {
@@ -104,11 +111,13 @@ resource "github_repository_environment" "terraform_provider_typesense_release" 
 resource "github_repository_environment_deployment_policy" "terraform_provider_typesense_release" {
   repository  = module.terraform_provider_typesense_repository.name
   environment = github_repository_environment.terraform_provider_typesense_release["release"].environment
+
   tag_pattern = "v*"
 }
 
 resource "github_repository_environment_deployment_policy" "terraform_provider_typesense_release_preparation" {
-  repository     = module.terraform_provider_typesense_repository.name
-  environment    = github_repository_environment.terraform_provider_typesense_release["release-preparation"].environment
+  repository  = module.terraform_provider_typesense_repository.name
+  environment = github_repository_environment.terraform_provider_typesense_release["release-preparation"].environment
+
   branch_pattern = "main"
 }

@@ -9,7 +9,8 @@ module "perfumery_repository" {
 }
 
 resource "github_actions_repository_permissions" "perfumery" {
-  repository           = module.perfumery_repository.name
+  repository = module.perfumery_repository.name
+
   enabled              = true
   allowed_actions      = "all"
   sha_pinning_required = true
