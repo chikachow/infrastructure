@@ -1,18 +1,21 @@
 variable "repository" {
   description = "Repository name."
-  type        = string
+
+  type = string
 }
 
 variable "name" {
   description = "Ruleset name."
-  type        = string
-  default     = "Require CodeQL"
+
+  type    = string
+  default = "Require CodeQL"
 }
 
 variable "enforcement" {
   description = "Ruleset enforcement level."
-  type        = string
-  default     = "active"
+
+  type    = string
+  default = "active"
 
   validation {
     condition     = contains(["active", "disabled", "evaluate"], var.enforcement)
@@ -22,8 +25,9 @@ variable "enforcement" {
 
 variable "alerts_threshold" {
   description = "CodeQL alerts threshold."
-  type        = string
-  default     = "errors"
+
+  type    = string
+  default = "errors"
 
   validation {
     condition     = contains(["none", "errors", "errors_and_warnings", "all"], var.alerts_threshold)
@@ -33,8 +37,9 @@ variable "alerts_threshold" {
 
 variable "security_alerts_threshold" {
   description = "CodeQL security alerts threshold."
-  type        = string
-  default     = "high_or_higher"
+
+  type    = string
+  default = "high_or_higher"
 
   validation {
     condition = contains([
@@ -50,12 +55,14 @@ variable "security_alerts_threshold" {
 
 variable "ref_include" {
   description = "Ref name include patterns."
-  type        = list(string)
-  default     = ["~DEFAULT_BRANCH"]
+
+  type    = list(string)
+  default = ["~DEFAULT_BRANCH"]
 }
 
 variable "ref_exclude" {
   description = "Ref name exclude patterns."
-  type        = list(string)
-  default     = []
+
+  type    = list(string)
+  default = []
 }

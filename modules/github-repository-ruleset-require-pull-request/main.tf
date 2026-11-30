@@ -10,8 +10,9 @@ resource "github_repository_ruleset" "this" {
     for_each = var.bypass_actors
 
     content {
-      actor_id    = bypass_actors.value.actor_id
-      actor_type  = bypass_actors.value.actor_type
+      actor_id   = bypass_actors.value.actor_id
+      actor_type = bypass_actors.value.actor_type
+
       bypass_mode = bypass_actors.value.bypass_mode
     }
   }
@@ -25,11 +26,12 @@ resource "github_repository_ruleset" "this" {
 
   rules {
     pull_request {
-      allowed_merge_methods             = var.allowed_merge_methods
-      dismiss_stale_reviews_on_push     = var.dismiss_stale_reviews_on_push
+      allowed_merge_methods = var.allowed_merge_methods
+
+      required_approving_review_count   = var.required_approving_review_count
       require_code_owner_review         = var.require_code_owner_review
       require_last_push_approval        = var.require_last_push_approval
-      required_approving_review_count   = var.required_approving_review_count
+      dismiss_stale_reviews_on_push     = var.dismiss_stale_reviews_on_push
       required_review_thread_resolution = var.required_review_thread_resolution
     }
   }

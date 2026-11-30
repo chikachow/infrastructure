@@ -16,7 +16,8 @@ resource "github_repository_ruleset" "this" {
   rules {
     required_code_scanning {
       required_code_scanning_tool {
-        tool                      = "CodeQL"
+        tool = "CodeQL"
+
         alerts_threshold          = var.alerts_threshold
         security_alerts_threshold = var.security_alerts_threshold
       }

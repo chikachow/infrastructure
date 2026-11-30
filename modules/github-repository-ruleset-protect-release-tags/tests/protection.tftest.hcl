@@ -70,12 +70,15 @@ run "both_rulesets_share_configured_scope" {
   command = plan
 
   variables {
-    repository        = "custom-repository"
+    repository = "custom-repository"
+
     name              = "Create release tags"
     immutability_name = "Keep release tags"
-    ref_include       = ["refs/tags/release/*"]
-    ref_exclude       = ["refs/tags/release/test-*"]
-    enforcement       = "disabled"
+
+    enforcement = "disabled"
+
+    ref_include = ["refs/tags/release/*"]
+    ref_exclude = ["refs/tags/release/test-*"]
   }
 
   assert {

@@ -77,8 +77,9 @@ run "archived_repository" {
   command = plan
 
   variables {
-    name            = "archived-repository"
-    visibility      = "private"
+    name       = "archived-repository"
+    visibility = "private"
+
     lifecycle_state = "archived"
   }
 
@@ -92,8 +93,9 @@ run "retiring_repository" {
   command = plan
 
   variables {
-    name            = "retiring-repository"
-    visibility      = "private"
+    name       = "retiring-repository"
+    visibility = "private"
+
     lifecycle_state = "retiring"
   }
 
@@ -107,9 +109,11 @@ run "unmanaged_optional_resources" {
   command = plan
 
   variables {
-    name                                = "unmanaged-optional-resources"
-    visibility                          = "private"
-    default_branch                      = null
+    name       = "unmanaged-optional-resources"
+    visibility = "private"
+
+    default_branch = null
+
     dependabot_security_updates_enabled = null
     vulnerability_alerts_enabled        = null
   }
@@ -128,8 +132,9 @@ run "organization_security_configuration" {
   command = plan
 
   variables {
-    name                         = "organization-security-configuration"
-    visibility                   = "public"
+    name       = "organization-security-configuration"
+    visibility = "public"
+
     manage_security_and_analysis = false
   }
 
