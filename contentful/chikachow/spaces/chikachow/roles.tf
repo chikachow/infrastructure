@@ -2,9 +2,11 @@ resource "contentful_role" "author" {
   description = "Allows editing of content"
   name        = "Author"
   permissions = {
-    AiSkills                   = []
-    ContentDelivery            = []
-    ContentModel               = ["read"]
+    AiSkills        = []
+    ContentDelivery = []
+    ContentModel = [
+      "read",
+    ]
     DesignLibraries            = []
     DesignLibraryInstallations = []
     EnvironmentAliases         = []
@@ -14,68 +16,98 @@ resource "contentful_role" "author" {
   }
   policies = [
     {
-      actions = ["create"]
+      actions = [
+        "create",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["read"]
+      actions = [
+        "read",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["update"]
+      actions = [
+        "update",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["create"]
+      actions = [
+        "create",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["read"]
+      actions = [
+        "read",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["update"]
+      actions = [
+        "update",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
@@ -87,9 +119,11 @@ resource "contentful_role" "editor" {
   description = "Allows editing, publishing and archiving of content"
   name        = "Editor"
   permissions = {
-    AiSkills                   = []
-    ContentDelivery            = []
-    ContentModel               = ["read"]
+    AiSkills        = []
+    ContentDelivery = []
+    ContentModel = [
+      "read",
+    ]
     DesignLibraries            = []
     DesignLibraryInstallations = []
     EnvironmentAliases         = []
@@ -99,68 +133,98 @@ resource "contentful_role" "editor" {
   }
   policies = [
     {
-      actions = ["all"]
+      actions = [
+        "all",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["all"]
+      actions = [
+        "all",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["all"]
+      actions = [
+        "all",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "DestinationExperienceNode"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "DestinationExperienceNode",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["all"]
+      actions = [
+        "all",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "DestinationFolderNode"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "DestinationFolderNode",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["all"]
+      actions = [
+        "all",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "DestinationRedirectNode"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "DestinationRedirectNode",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["read"]
+      actions = [
+        "read",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Destination"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Destination",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
@@ -172,9 +236,11 @@ resource "contentful_role" "translator" {
   description = "Allows editing of localized fields in the specified language"
   name        = "Translator"
   permissions = {
-    AiSkills                   = []
-    ContentDelivery            = []
-    ContentModel               = ["read"]
+    AiSkills        = []
+    ContentDelivery = []
+    ContentModel = [
+      "read",
+    ]
     DesignLibraries            = []
     DesignLibraryInstallations = []
     EnvironmentAliases         = []
@@ -184,54 +250,76 @@ resource "contentful_role" "translator" {
   }
   policies = [
     {
-      actions = ["read"]
+      actions = [
+        "read",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["read"]
+      actions = [
+        "read",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["update"]
+      actions = [
+        "update",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Entry"]
-          }, {
-          paths = [{
-            doc = "fields.%.%"
-          }]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Entry",
+            ]
+          },
+          {
+            paths = [
+              { doc = "fields.%.%" },
+            ]
+          },
+        ]
       })
       effect = "allow"
     },
     {
-      actions = ["update"]
+      actions = [
+        "update",
+      ]
       constraint = jsonencode({
-        and = [{
-          equals = [{
-            doc = "sys.type"
-          }, "Asset"]
-          }, {
-          paths = [{
-            doc = "fields.%.%"
-          }]
-        }]
+        and = [
+          {
+            equals = [
+              { doc = "sys.type" },
+              "Asset",
+            ]
+          },
+          {
+            paths = [
+              { doc = "fields.%.%" },
+            ]
+          },
+        ]
       })
       effect = "allow"
     },

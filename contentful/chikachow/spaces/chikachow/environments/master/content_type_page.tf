@@ -18,35 +18,79 @@ resource "contentful_content_type" "page" {
       validations = []
     },
     {
-      disabled    = false
-      id          = "slug"
-      localized   = false
-      name        = "Slug"
-      omitted     = false
-      required    = true
-      type        = "Symbol"
-      validations = ["{\"unique\":true}"]
+      disabled  = false
+      id        = "slug"
+      localized = false
+      name      = "Slug"
+      omitted   = false
+      required  = true
+      type      = "Symbol"
+      validations = [
+        jsonencode({ unique = true }),
+      ]
     },
     {
-      disabled    = false
-      id          = "author"
-      link_type   = "Entry"
-      localized   = false
-      name        = "Author"
-      omitted     = false
-      required    = false
-      type        = "Link"
-      validations = ["{\"linkContentType\":[\"author\"]}"]
+      disabled  = false
+      id        = "author"
+      link_type = "Entry"
+      localized = false
+      name      = "Author"
+      omitted   = false
+      required  = false
+      type      = "Link"
+      validations = [
+        jsonencode({
+          linkContentType = [
+            "author",
+          ]
+        }),
+      ]
     },
     {
-      disabled    = false
-      id          = "body"
-      localized   = false
-      name        = "Body"
-      omitted     = false
-      required    = false
-      type        = "RichText"
-      validations = ["{\"enabledMarks\":[\"bold\",\"italic\",\"underline\",\"code\",\"superscript\",\"subscript\",\"strikethrough\"],\"message\":\"Only bold, italic, underline, code, superscript, subscript, and strikethrough marks are allowed\"}", "{\"enabledNodeTypes\":[\"heading-1\",\"heading-2\",\"heading-3\",\"heading-4\",\"heading-5\",\"heading-6\",\"ordered-list\",\"unordered-list\",\"hr\",\"blockquote\",\"embedded-entry-block\",\"embedded-asset-block\",\"table\",\"asset-hyperlink\",\"embedded-entry-inline\",\"entry-hyperlink\",\"hyperlink\"],\"message\":\"Only heading 1, heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, horizontal rule, quote, block entry, asset, table, link to asset, inline entry, link to entry, and link to Url nodes are allowed\"}", "{\"nodes\":{}}"]
+      disabled  = false
+      id        = "body"
+      localized = false
+      name      = "Body"
+      omitted   = false
+      required  = false
+      type      = "RichText"
+      validations = [
+        jsonencode({
+          enabledMarks = [
+            "bold",
+            "italic",
+            "underline",
+            "code",
+            "superscript",
+            "subscript",
+            "strikethrough",
+          ]
+          message = "Only bold, italic, underline, code, superscript, subscript, and strikethrough marks are allowed"
+        }),
+        jsonencode({
+          enabledNodeTypes = [
+            "heading-1",
+            "heading-2",
+            "heading-3",
+            "heading-4",
+            "heading-5",
+            "heading-6",
+            "ordered-list",
+            "unordered-list",
+            "hr",
+            "blockquote",
+            "embedded-entry-block",
+            "embedded-asset-block",
+            "table",
+            "asset-hyperlink",
+            "embedded-entry-inline",
+            "entry-hyperlink",
+            "hyperlink",
+          ]
+          message = "Only heading 1, heading 2, heading 3, heading 4, heading 5, heading 6, ordered list, unordered list, horizontal rule, quote, block entry, asset, table, link to asset, inline entry, link to entry, and link to Url nodes are allowed"
+        }),
+        jsonencode({ nodes = {} }),
+      ]
     },
   ]
   name     = "Page"
