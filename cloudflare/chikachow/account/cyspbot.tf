@@ -27,17 +27,19 @@ resource "cloudflare_queue" "cyspbot_github_webhook_jobs_dlq" {
 }
 
 resource "cloudflare_queue_consumer" "cyspbot_github_webhook_processor" {
-  account_id        = local.account_id
-  queue_id          = cloudflare_queue.cyspbot_github_webhook_jobs.id
-  script_name       = "cyspbot-github-webhook-processor"
-  type              = "worker"
-  dead_letter_queue = cloudflare_queue.cyspbot_github_webhook_jobs_dlq.queue_name
+  account_id = local.account_id
+  queue_id   = cloudflare_queue.cyspbot_github_webhook_jobs.id
 
+  type        = "worker"
+  script_name = "cyspbot-github-webhook-processor"
+
+  dead_letter_queue = cloudflare_queue.cyspbot_github_webhook_jobs_dlq.queue_name
   settings = {
     batch_size       = 1
-    max_retries      = 5
     max_wait_time_ms = 5000
-    retry_delay      = 60
+
+    max_retries = 5
+    retry_delay = 60
   }
 
   lifecycle {
@@ -61,6 +63,7 @@ resource "cloudflare_d1_database" "cyspbot" {
 resource "cloudflare_workers_custom_domain" "cyspbot" {
   account_id = local.account_id
   zone_id    = local.chikachow_org_zone_id
-  hostname   = "cyspbot.chikachow.org"
-  service    = "cyspbot"
+
+  hostname = "cyspbot.chikachow.org"
+  service  = "cyspbot"
 }
