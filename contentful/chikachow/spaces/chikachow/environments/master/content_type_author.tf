@@ -1,30 +1,38 @@
 resource "contentful_content_type" "author" {
-  content_type_id = "author"
-  description     = "An author of content"
-  display_field   = "name"
+  space_id        = local.space_id
   environment_id  = local.environment_id
+  content_type_id = "author"
+
+  name          = "Author"
+  description   = "An author of content"
+  display_field = "name"
+
   fields = [
     {
-      id        = "name"
-      localized = false
-      name      = "Name"
+      id   = "name"
+      name = "Name"
+      type = "Symbol"
+
       required  = true
-      type      = "Symbol"
+      localized = false
     },
     {
       id        = "avatar"
-      link_type = "Asset"
-      localized = false
       name      = "Avatar"
-      required  = false
       type      = "Link"
+      link_type = "Asset"
+
+      required  = false
+      localized = false
     },
     {
-      id        = "blurb"
-      localized = false
-      name      = "Blurb"
+      id   = "blurb"
+      name = "Blurb"
+      type = "RichText"
+
       required  = false
-      type      = "RichText"
+      localized = false
+
       validations = [
         jsonencode({
           enabledMarks = [
@@ -64,33 +72,40 @@ resource "contentful_content_type" "author" {
       ]
     },
   ]
-  name     = "Author"
-  space_id = local.space_id
 }
 
 resource "contentful_editor_interface" "author" {
+  space_id        = local.space_id
+  environment_id  = local.environment_id
   content_type_id = contentful_content_type.author.content_type_id
+
   controls = [
     {
-      field_id         = "name"
+      field_id = "name"
+
+      widget_namespace = "builtin"
       widget_id        = "singleLine"
-      widget_namespace = "builtin"
     },
     {
-      field_id         = "avatar"
+      field_id = "avatar"
+
+      widget_namespace = "builtin"
       widget_id        = "assetLinkEditor"
-      widget_namespace = "builtin"
     },
     {
-      field_id         = "blurb"
-      widget_id        = "richTextEditor"
+      field_id = "blurb"
+
       widget_namespace = "builtin"
+      widget_id        = "richTextEditor"
     },
   ]
+
   editor_layout = [
     {
       group = {
         group_id = "name"
+        name     = "Name"
+
         items = [
           {
             field = {
@@ -98,16 +113,19 @@ resource "contentful_editor_interface" "author" {
             }
           },
         ]
-        name = "Name"
       }
     },
     {
       group = {
         group_id = "profile"
+        name     = "Profile"
+
         items = [
           {
             group = {
               group_id = "profile_about"
+              name     = "About"
+
               items = [
                 {
                   field = {
@@ -120,31 +138,30 @@ resource "contentful_editor_interface" "author" {
                   }
                 },
               ]
-              name = "About"
             }
           },
         ]
-        name = "Profile"
       }
     },
   ]
-  environment_id = local.environment_id
   group_controls = [
     {
-      group_id         = "name"
-      widget_id        = "topLevelTab"
+      group_id = "name"
+
       widget_namespace = "builtin"
+      widget_id        = "topLevelTab"
     },
     {
-      group_id         = "profile"
-      widget_id        = "topLevelTab"
+      group_id = "profile"
+
       widget_namespace = "builtin"
+      widget_id        = "topLevelTab"
     },
     {
-      group_id         = "profile_about"
+      group_id = "profile_about"
+
+      widget_namespace = "builtin"
       widget_id        = "fieldSet"
-      widget_namespace = "builtin"
     },
   ]
-  space_id = local.space_id
 }

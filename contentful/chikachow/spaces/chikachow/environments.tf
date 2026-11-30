@@ -1,11 +1,13 @@
 resource "contentful_environment" "master" {
-  environment_id = "master"
-  name           = "master"
   space_id       = local.space_id
+  environment_id = "master"
+
+  name = "master"
 }
 
 resource "contentful_environment" "test" {
-  environment_id = "test"
-  name           = "test"
   space_id       = local.space_id
+  environment_id = "test"
+
+  name = "test"
 }

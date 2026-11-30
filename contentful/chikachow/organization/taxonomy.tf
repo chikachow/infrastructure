@@ -1,195 +1,217 @@
 resource "contentful_taxonomy_concept" "living_room_furniture" {
+  organization_id = local.organization_id
+  concept_id      = "livingRoomFurniture"
+
+  pref_label = {
+    en-US = "Living room furniture"
+  }
   alt_labels = {
     en-US = []
   }
-  broader_concept_ids = []
-  concept_id          = "livingRoomFurniture"
-  definition = {
-    en-US = ""
+  hidden_labels = {
+    en-US = []
   }
-  editorial_note = {
+  notations = []
+
+  broader_concept_ids = []
+  related_concept_ids = []
+
+  definition = {
     en-US = ""
   }
   example = {
     en-US = ""
   }
-  hidden_labels = {
-    en-US = []
-  }
-  history_note = {
+  scope_note = {
     en-US = ""
   }
-  notations = []
+
   note = {
     en-US = ""
   }
-  organization_id = local.organization_id
-  pref_label = {
-    en-US = "Living room furniture"
+  editorial_note = {
+    en-US = ""
   }
-  related_concept_ids = []
-  scope_note = {
+  history_note = {
     en-US = ""
   }
 }
 
 resource "contentful_taxonomy_concept" "round_tables" {
+  organization_id = local.organization_id
+  concept_id      = "roundTables"
+
+  pref_label = {
+    en-US = "Round tables"
+  }
   alt_labels = {
     en-US = []
   }
+  hidden_labels = {
+    en-US = []
+  }
+  notations = []
+
   broader_concept_ids = [
     contentful_taxonomy_concept.tables.concept_id,
   ]
-  concept_id = "roundTables"
+  related_concept_ids = []
+
   definition = {
-    en-US = ""
-  }
-  editorial_note = {
     en-US = ""
   }
   example = {
     en-US = ""
   }
-  hidden_labels = {
-    en-US = []
-  }
-  history_note = {
+  scope_note = {
     en-US = ""
   }
-  notations = []
+
   note = {
     en-US = ""
   }
-  organization_id = local.organization_id
-  pref_label = {
-    en-US = "Round tables"
+  editorial_note = {
+    en-US = ""
   }
-  related_concept_ids = []
-  scope_note = {
+  history_note = {
     en-US = ""
   }
 }
 
 resource "contentful_taxonomy_concept" "sofas" {
+  organization_id = local.organization_id
+  concept_id      = "sofas"
+
+  pref_label = {
+    en-US = "Sofas"
+  }
   alt_labels = {
     en-US = []
   }
+  hidden_labels = {
+    en-US = []
+  }
+  notations = []
+
   broader_concept_ids = [
     contentful_taxonomy_concept.living_room_furniture.concept_id,
   ]
-  concept_id = "sofas"
+  related_concept_ids = []
+
   definition = {
-    en-US = ""
-  }
-  editorial_note = {
     en-US = ""
   }
   example = {
     en-US = ""
   }
-  hidden_labels = {
-    en-US = []
-  }
-  history_note = {
+  scope_note = {
     en-US = ""
   }
-  notations = []
+
   note = {
     en-US = ""
   }
-  organization_id = local.organization_id
-  pref_label = {
-    en-US = "Sofas"
+  editorial_note = {
+    en-US = ""
   }
-  related_concept_ids = []
-  scope_note = {
+  history_note = {
     en-US = ""
   }
 }
 
 resource "contentful_taxonomy_concept" "square_tables" {
+  organization_id = local.organization_id
+  concept_id      = "squareTables"
+
+  pref_label = {
+    en-US = "Square tables"
+  }
   alt_labels = {
     en-US = []
   }
+  hidden_labels = {
+    en-US = []
+  }
+  notations = []
+
   broader_concept_ids = [
     contentful_taxonomy_concept.tables.concept_id,
   ]
-  concept_id = "squareTables"
+  related_concept_ids = []
+
   definition = {
-    en-US = ""
-  }
-  editorial_note = {
     en-US = ""
   }
   example = {
     en-US = ""
   }
-  hidden_labels = {
-    en-US = []
-  }
-  history_note = {
+  scope_note = {
     en-US = ""
   }
-  notations = []
+
   note = {
     en-US = ""
   }
-  organization_id = local.organization_id
-  pref_label = {
-    en-US = "Square tables"
+  editorial_note = {
+    en-US = ""
   }
-  related_concept_ids = []
-  scope_note = {
+  history_note = {
     en-US = ""
   }
 }
 
 resource "contentful_taxonomy_concept" "tables" {
+  organization_id = local.organization_id
+  concept_id      = "tables"
+
+  pref_label = {
+    en-US = "Tables"
+  }
   alt_labels = {
     en-US = []
   }
+  hidden_labels = {
+    en-US = []
+  }
+  notations = []
+
   broader_concept_ids = [
     contentful_taxonomy_concept.living_room_furniture.concept_id,
   ]
-  concept_id = "tables"
+  related_concept_ids = []
+
   definition = {
-    en-US = ""
-  }
-  editorial_note = {
     en-US = ""
   }
   example = {
     en-US = ""
   }
-  hidden_labels = {
-    en-US = []
-  }
-  history_note = {
+  scope_note = {
     en-US = ""
   }
-  notations = []
+
   note = {
     en-US = ""
   }
-  organization_id = local.organization_id
-  pref_label = {
-    en-US = "Tables"
+  editorial_note = {
+    en-US = ""
   }
-  related_concept_ids = []
-  scope_note = {
+  history_note = {
     en-US = ""
   }
 }
 
 resource "contentful_taxonomy_concept_scheme" "furniture" {
-  concept_ids       = []
+  organization_id   = local.organization_id
   concept_scheme_id = "furniture"
-  definition = {
-    en-US = ""
-  }
-  organization_id = local.organization_id
+
   pref_label = {
     en-US = "Furniture"
   }
+  definition = {
+    en-US = ""
+  }
+
+  concept_ids     = []
   top_concept_ids = []
 }

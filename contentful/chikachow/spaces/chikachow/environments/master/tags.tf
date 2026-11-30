@@ -1,7 +1,8 @@
 resource "contentful_tag" "abcdef" {
-  environment_id = local.environment_id
-  name           = "abcdef"
   space_id       = local.space_id
+  environment_id = local.environment_id
   tag_id         = "abcdef"
-  visibility     = "public"
+
+  name       = "abcdef"
+  visibility = "public"
 }

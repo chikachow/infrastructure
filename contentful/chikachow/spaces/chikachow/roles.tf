@@ -1,6 +1,9 @@
 resource "contentful_role" "author" {
-  description = "Allows editing of content"
+  space_id = local.space_id
+
   name        = "Author"
+  description = "Allows editing of content"
+
   permissions = {
     AiSkills        = []
     ContentDelivery = []
@@ -14,11 +17,14 @@ resource "contentful_role" "author" {
     Settings                   = []
     Tags                       = []
   }
+
   policies = [
     {
+      effect = "allow"
       actions = [
         "create",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -29,12 +35,13 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "read",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -45,12 +52,13 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "update",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -61,12 +69,13 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "create",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -77,12 +86,13 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "read",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -93,12 +103,13 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "update",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -109,15 +120,16 @@ resource "contentful_role" "author" {
           },
         ]
       })
-      effect = "allow"
     },
   ]
-  space_id = local.space_id
 }
 
 resource "contentful_role" "editor" {
-  description = "Allows editing, publishing and archiving of content"
+  space_id = local.space_id
+
   name        = "Editor"
+  description = "Allows editing, publishing and archiving of content"
+
   permissions = {
     AiSkills        = []
     ContentDelivery = []
@@ -131,11 +143,14 @@ resource "contentful_role" "editor" {
     Settings                   = []
     Tags                       = []
   }
+
   policies = [
     {
+      effect = "allow"
       actions = [
         "all",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -146,12 +161,13 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "all",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -162,12 +178,13 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "all",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -178,12 +195,13 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "all",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -194,12 +212,13 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "all",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -210,12 +229,13 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "read",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -226,15 +246,16 @@ resource "contentful_role" "editor" {
           },
         ]
       })
-      effect = "allow"
     },
   ]
-  space_id = local.space_id
 }
 
 resource "contentful_role" "translator" {
-  description = "Allows editing of localized fields in the specified language"
+  space_id = local.space_id
+
   name        = "Translator"
+  description = "Allows editing of localized fields in the specified language"
+
   permissions = {
     AiSkills        = []
     ContentDelivery = []
@@ -248,11 +269,14 @@ resource "contentful_role" "translator" {
     Settings                   = []
     Tags                       = []
   }
+
   policies = [
     {
+      effect = "allow"
       actions = [
         "read",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -263,12 +287,13 @@ resource "contentful_role" "translator" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "read",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -279,12 +304,13 @@ resource "contentful_role" "translator" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "update",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -300,12 +326,13 @@ resource "contentful_role" "translator" {
           },
         ]
       })
-      effect = "allow"
     },
     {
+      effect = "allow"
       actions = [
         "update",
       ]
+
       constraint = jsonencode({
         and = [
           {
@@ -321,8 +348,6 @@ resource "contentful_role" "translator" {
           },
         ]
       })
-      effect = "allow"
     },
   ]
-  space_id = local.space_id
 }
