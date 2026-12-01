@@ -30,6 +30,7 @@ resource "github_repository" "this" {
   homepage_url = var.homepage_url
   topics       = var.topics
   visibility   = var.visibility
+  auto_init    = var.auto_init
 
   has_issues      = var.has_issues
   has_projects    = var.has_projects

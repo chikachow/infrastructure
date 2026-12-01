@@ -48,6 +48,13 @@ variable "topics" {
   default = []
 }
 
+variable "auto_init" {
+  description = "Create an initial README and default branch when GitHub creates the repository."
+
+  type    = bool
+  default = false
+}
+
 variable "default_branch" {
   description = "Default branch to manage. Set to null for newly-created empty repositories until their first branch has been pushed."
 
