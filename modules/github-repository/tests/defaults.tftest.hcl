@@ -24,6 +24,11 @@ run "private_active_defaults" {
   }
 
   assert {
+    condition     = !github_repository.this.auto_init
+    error_message = "Repository initialization must be opt-in."
+  }
+
+  assert {
     condition     = length(github_branch_default.this) == 1 && github_branch_default.this[0].branch == "main"
     error_message = "The default branch must be managed as main by default."
   }
@@ -61,6 +66,12 @@ run "public_security_defaults" {
   variables {
     name       = "public-security-defaults"
     visibility = "public"
+    auto_init  = true
+  }
+
+  assert {
+    condition     = github_repository.this.auto_init
+    error_message = "GitHub must initialize the default branch when requested."
   }
 
   assert {
