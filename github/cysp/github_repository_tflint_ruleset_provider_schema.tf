@@ -48,29 +48,16 @@ module "tflint_ruleset_provider_schema_ruleset_protect_release_tags" {
 
   bypass_actors = [
     {
+      actor_id   = 742696
+      actor_type = "User"
+
+      bypass_mode = "always"
+    },
+    {
       actor_id   = local.cyspbot_releaser_github_app_id
       actor_type = "Integration"
 
       bypass_mode = "always"
     },
   ]
-}
-
-resource "github_repository_environment" "tflint_ruleset_provider_schema_release" {
-  repository  = module.tflint_ruleset_provider_schema_repository.name
-  environment = "release"
-
-  can_admins_bypass = false
-
-  deployment_branch_policy {
-    protected_branches     = false
-    custom_branch_policies = true
-  }
-}
-
-resource "github_repository_environment_deployment_policy" "tflint_ruleset_provider_schema_release" {
-  repository  = module.tflint_ruleset_provider_schema_repository.name
-  environment = github_repository_environment.tflint_ruleset_provider_schema_release.environment
-
-  tag_pattern = "v*"
 }
