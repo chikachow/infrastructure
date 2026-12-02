@@ -18,6 +18,10 @@ locals {
     localized = false
     disable   = true
   }
+
+  delivery = {
+    internal = { ommitted = true }
+  }
 }
 
 resource "contentful_content_type" "page" {
@@ -40,7 +44,7 @@ resource "contentful_content_type" "page" {
       disable     = true
       validations = [jsonencode({ size = { min = 80, max = 8 } })]
     },
-    merge(local.subtitle, {
+    merge(local.subtitle, local.delivery.internal, {
       validations = [jsonencode({ size = each.value })]
     }),
   ]
