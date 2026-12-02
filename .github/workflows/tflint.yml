@@ -51,8 +51,7 @@ jobs:
           terraform_version: 1.16.6
           terraform_wrapper: false
 
-      - name: Use the caller's provider lockfile for shared modules
-        if: startsWith(matrix.root, 'modules/')
+      - if: startsWith(matrix.root, 'modules/')
         run: cp github/chikachow/.terraform.lock.hcl "$ROOT/.terraform.lock.hcl"
 
       - id: init
@@ -60,14 +59,12 @@ jobs:
 
       - run: terraform -chdir="$ROOT" validate
 
-      - name: Use local state for provider schema inspection
-        if: ${{ !startsWith(matrix.root, 'modules/') }}
+      - if: ${{ !startsWith(matrix.root, 'modules/') }}
         run: |
           echo '{"terraform":{"backend":{"local":{}}}}' > "$ROOT/tflint_override.tf.json"
           terraform -chdir="$ROOT" init -input=false -lockfile=readonly
 
-      - name: Install TFLint plugins
-        run: tflint --init
+      - run: tflint --init
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -86,8 +83,7 @@ jobs:
           sarif_file: ${{ runner.temp }}/tflint.sarif
           category: tflint/${{ matrix.root }}
 
-      - name: Run module tests
-        if: ${{ !cancelled() && steps.init.outcome == 'success' && hashFiles(format('{0}/tests/*.tftest.hcl', matrix.root)) != '' }}
+      - if: ${{ !cancelled() && steps.init.outcome == 'success' && hashFiles(format('{0}/tests/*.tftest.hcl', matrix.root)) != '' }}
         run: terraform -chdir="$ROOT" test
 
   format:

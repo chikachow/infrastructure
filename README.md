@@ -9,23 +9,14 @@ Terraform configuration for Chikachow and related accounts.
 
 [atlantis.yaml](atlantis.yaml) registers the Terraform roots for Atlantis.
 The [TFLint workflow](.github/workflows/tflint.yml) lints each root and shared
-module and publishes its findings to GitHub code scanning. The
-[provider-schema ruleset](https://github.com/cysp/tflint-ruleset-provider-schema)
-checks resource arguments for object keys Terraform would silently discard. The
-[Contentful ruleset](https://github.com/cysp/tflint-ruleset-contentful) checks
-Content Type field and Array item validations.
+module and publishes its findings to GitHub code scanning.
 
-To lint an initialized Terraform root locally, run these commands from the
-repository root with TFLint 0.66.0 and Terraform on your path:
+To lint an initialized Terraform root with TFLint 0.66.0, run from the repository root:
 
 ```sh
 tflint --init
 tflint --chdir=contentful/chikachow/spaces/chikachow/environments/test --config="$PWD/.tflint.hcl"
 ```
-
-The provider-schema rule runs `terraform providers schema -json` in the selected
-directory. CI validates each deployment root as written, then selects a local
-backend in its disposable checkout so schema inspection needs no state credentials.
 
 ## GitHub repository policies
 
