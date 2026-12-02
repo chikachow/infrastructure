@@ -1,0 +1,47 @@
+terraform {
+  required_version = ">= 1.12, < 2.0"
+
+  required_providers {
+    contentful = {
+      source  = "cysp/contentful"
+      version = "~> 0.3.1"
+    }
+  }
+}
+
+locals {
+  subtitle = {
+    id        = "subtitle"
+    name      = "Subtitle"
+    type      = "Symbol"
+    required  = false
+    localized = false
+    disable   = true
+  }
+}
+
+resource "contentful_content_type" "page" {
+  for_each = { article = { min = 80, max = 8 } }
+
+  space_id        = "example"
+  environment_id  = "test"
+  content_type_id = each.key
+  name            = title(each.key)
+  description     = ""
+  display_field   = "title"
+
+  fields = [
+    {
+      id          = "title"
+      name        = "Title"
+      type        = "Symbol"
+      required    = true
+      localized   = false
+      disable     = true
+      validations = [jsonencode({ size = { min = 80, max = 8 } })]
+    },
+    merge(local.subtitle, {
+      validations = [jsonencode({ size = each.value })]
+    }),
+  ]
+}

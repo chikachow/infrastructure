@@ -1,0 +1,1 @@
+../../contentful/chikachow/spaces/chikachow/environments/test/.terraform.lock.hcl
