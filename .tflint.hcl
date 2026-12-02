@@ -8,6 +8,6 @@ plugin "provider-schema" {
 plugin "contentful" {
   enabled   = true
   source    = "github.com/cysp/tflint-ruleset-contentful"
-  version   = "0.1.0"
+  version   = "0.2.0"
   signature = "attestation"
 }
