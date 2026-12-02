@@ -1,7 +1,7 @@
 plugin "provider-schema" {
   enabled   = true
   source    = "github.com/cysp/tflint-ruleset-provider-schema"
-  version   = "0.1.1"
+  version   = "0.1.2"
   signature = "attestation"
 }
 
