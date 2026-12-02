@@ -4,7 +4,7 @@ terraform {
   required_providers {
     contentful = {
       source  = "cysp/contentful"
-      version = "~> 0.3.1"
+      version = "= 0.3.0"
     }
   }
 }
@@ -21,6 +21,17 @@ locals {
 
   delivery = {
     internal = { ommitted = true }
+  }
+}
+
+variable "extra_mark" {
+  type = string
+}
+
+variable "gallery_options" {
+  type = object({ omitted = optional(bool, false) })
+  default = {
+    ommitted = true
   }
 }
 
@@ -47,5 +58,28 @@ resource "contentful_content_type" "page" {
     merge(local.subtitle, local.delivery.internal, {
       validations = [jsonencode({ size = each.value })]
     }),
+    {
+      id        = "body"
+      name      = "Body"
+      type      = "RichText"
+      required  = false
+      localized = false
+      validations = [jsonencode({
+        enabledMarks = [var.extra_mark, "itlaic"]
+      })]
+    },
+    {
+      id        = "gallery"
+      name      = "Gallery"
+      type      = "Array"
+      required  = false
+      localized = false
+      omitted   = var.gallery_options.omitted
+      items = {
+        type        = "Link"
+        link_type   = "Asset"
+        validations = [jsonencode({ linkContentType = ["image"] })]
+      }
+    },
   ]
 }
