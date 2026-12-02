@@ -13,6 +13,11 @@ jobs:
   tflint:
     name: ${{ matrix.root }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    env:
+      ROOT: ${{ matrix.root }}
 
     strategy:
       fail-fast: false
@@ -26,21 +31,64 @@ jobs:
           - contentful/chikachow/spaces/chikachow
           - contentful/chikachow/spaces/chikachow/environments/master
           - contentful/chikachow/spaces/chikachow/environments/test
+          - modules/github-repository
+          - modules/github-repository-ruleset-protect-default-branch
+          - modules/github-repository-ruleset-protect-release-tags
+          - modules/github-repository-ruleset-require-codeql
+          - modules/github-repository-ruleset-require-pull-request
+          - modules/github-repository-ruleset-required-status-checks
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+        with:
+          tflint_version: v0.66.0
+          cache: true
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
           terraform_version: 1.16.6
+          terraform_wrapper: false
 
-      - run: terraform -chdir="${{ matrix.root }}" init -backend=false -lockfile=readonly
+      - name: Use the caller's provider lockfile for shared modules
+        if: startsWith(matrix.root, 'modules/')
+        run: cp github/chikachow/.terraform.lock.hcl "$ROOT/.terraform.lock.hcl"
 
-      - run: terraform -chdir="${{ matrix.root }}" validate
+      - id: init
+        run: terraform -chdir="$ROOT" init -backend=false -lockfile=readonly
 
-      - run: tflint --chdir="${{ matrix.root }}" --format=compact
+      - run: terraform -chdir="$ROOT" validate
+
+      - name: Use local state for provider schema inspection
+        if: ${{ !startsWith(matrix.root, 'modules/') }}
+        run: |
+          echo '{"terraform":{"backend":{"local":{}}}}' > "$ROOT/tflint_override.tf.json"
+          terraform -chdir="$ROOT" init -input=false -lockfile=readonly
+
+      - name: Install TFLint plugins
+        run: tflint --init
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Run TFLint
+        id: lint
+        run: |
+          status=0
+          tflint --chdir="$ROOT" --config="$PWD/.tflint.hcl" --format=sarif > "$RUNNER_TEMP/tflint.sarif" || status=$?
+          echo "exitcode=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+      - name: Publish TFLint results
+        if: ${{ !cancelled() && (steps.lint.outputs.exitcode == '0' || steps.lint.outputs.exitcode == '2') }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: ${{ runner.temp }}/tflint.sarif
+          category: tflint/${{ matrix.root }}
+
+      - name: Run module tests
+        if: ${{ !cancelled() && steps.init.outcome == 'success' && hashFiles(format('{0}/tests/*.tftest.hcl', matrix.root)) != '' }}
+        run: terraform -chdir="$ROOT" test
 
   format:
     runs-on: ubuntu-latest
@@ -51,34 +99,15 @@ jobs:
           terraform_version: 1.16.6
       - run: terraform fmt -check -recursive
 
-  module-tests:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        module:
-          - github-repository
-          - github-repository-ruleset-required-status-checks
-          - github-repository-ruleset-protect-release-tags
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
-        with:
-          terraform_version: 1.16.6
-      - run: cp github/chikachow/.terraform.lock.hcl "modules/${{ matrix.module }}/.terraform.lock.hcl"
-      - run: terraform -chdir="modules/${{ matrix.module }}" init -backend=false -lockfile=readonly
-      - run: terraform -chdir="modules/${{ matrix.module }}" test
-
   required:
     name: tflint
     runs-on: ubuntu-latest
-    needs: [tflint, format, module-tests]
+    needs: [tflint, format]
     if: ${{ always() }}
 
     steps:
       - run: |
           if [ "${{ needs.tflint.result }}" != "success" ] ||
-             [ "${{ needs.format.result }}" != "success" ] ||
-             [ "${{ needs.module-tests.result }}" != "success" ]; then
+             [ "${{ needs.format.result }}" != "success" ]; then
             exit 1
           fi
