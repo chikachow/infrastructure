@@ -22,6 +22,10 @@ locals {
   delivery = {
     internal = { ommitted = true }
   }
+
+  visibility_by_field = {
+    title = { disabled = false }
+  }
 }
 
 variable "extra_mark" {
@@ -80,6 +84,25 @@ resource "contentful_content_type" "page" {
         link_type   = "Asset"
         validations = [jsonencode({ linkContentType = ["image"] })]
       }
+    },
+    merge({
+      id        = "status"
+      name      = "Status"
+      type      = "Symbol"
+      required  = true
+      localized = false
+      validations = [
+        jsonencode({ in = ["draft", "final"] }),
+        jsonencode({ size = { min = 8 } }),
+      ]
+    }, try(local.visibility_by_field["status"], { disbaled = true })),
+    {
+      id          = "wordCount"
+      name        = "Word count"
+      type        = "Integer"
+      required    = false
+      localized   = false
+      validations = [jsonencode({ range = terraform_data.editorial.input.word_count })]
     },
   ]
 }
