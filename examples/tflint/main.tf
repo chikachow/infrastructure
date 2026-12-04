@@ -40,6 +40,17 @@ locals {
     body   = { include = var.extra_mark == "bold", options = { disabled = false } }
   }
 
+  selected_field_ids = setunion(
+    toset(["status"]),
+    toset(var.extra_mark == "bold" ? ["body"] : []),
+  )
+
+  byline_validations = {
+    body = jsonencode({ size = { max = 80 } })
+    # The status rule always applies and its minimum exceeds its maximum.
+    status = jsonencode({ size = { min = 8, max = 2 } })
+  }
+
   summary_validation_lists = [
     var.extra_mark == "bold" ? [jsonencode({ size = { max = 100 } })] : [],
     # This validation always survives concat and its minimum exceeds its maximum.
@@ -86,13 +97,13 @@ output "grouped_field_visibility" {
 }
 
 output "selected_field_visibility" {
-  type = list(object({ disabled = optional(bool, false) }))
-  value = [
-    for id in sort(tolist(setunion(
-      toset(["status"]),
-      toset(var.extra_mark == "bold" ? ["body"] : []),
-    ))) : local.field_options[id].options
-  ]
+  type  = list(object({ disabled = optional(bool, false) }))
+  value = [for id in sort(tolist(local.selected_field_ids)) : local.field_options[id].options]
+}
+
+output "status_field_visibility" {
+  type  = object({ disabled = optional(bool, false) })
+  value = contains(local.selected_field_ids, "status") ? local.field_options.status.options : local.field_options.body.options
 }
 
 variable "gallery_options" {
@@ -196,6 +207,14 @@ resource "contentful_content_type" "page" {
       required    = false
       localized   = false
       validations = coalescelist(concat(local.summary_validation_lists...), [])
+    },
+    {
+      id          = "byline"
+      name        = "Byline"
+      type        = "Symbol"
+      required    = false
+      localized   = false
+      validations = [for id in sort(tolist(local.selected_field_ids)) : local.byline_validations[id]]
     },
     {
       id        = "excerpt"

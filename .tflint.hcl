@@ -1,14 +1,14 @@
 plugin "provider-schema" {
   enabled   = true
   source    = "github.com/cysp/tflint-ruleset-provider-schema"
-  version   = "0.1.8"
+  version   = "0.1.9"
   signature = "attestation"
 }
 
 plugin "contentful" {
   enabled   = true
   source    = "github.com/cysp/tflint-ruleset-contentful"
-  version   = "0.2.6"
+  version   = "0.2.7"
   signature = "attestation"
 }
 
