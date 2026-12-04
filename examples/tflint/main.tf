@@ -85,6 +85,16 @@ output "grouped_field_visibility" {
   value = { for field in local.field_options : "editor" => field.options... if field.include }["editor"]
 }
 
+output "selected_field_visibility" {
+  type = list(object({ disabled = optional(bool, false) }))
+  value = [
+    for id in sort(tolist(setunion(
+      toset(["status"]),
+      toset(var.extra_mark == "bold" ? ["body"] : []),
+    ))) : local.field_options[id].options
+  ]
+}
+
 variable "gallery_options" {
   type = object({ omitted = optional(bool, false) })
   default = {
@@ -207,8 +217,11 @@ resource "contentful_content_type" "page" {
       required  = false
       localized = false
       validations = [jsonencode({
-        # Both sorted lists contain itlaic, which should be italic.
-        enabledMarks = sort(concat(var.extra_mark == "bold" ? ["bold"] : [], ["itlaic"]))
+        # Removing code still leaves itlaic in every set. The supported mark is italic.
+        enabledMarks = sort(tolist(setsubtract(
+          toset(concat(var.extra_mark == "bold" ? ["bold"] : [], ["itlaic", "code"])),
+          toset(["code"]),
+        )))
       })]
     },
     {
