@@ -33,6 +33,18 @@ locals {
     # The output selects this row and its declared type drops disbaled.
     (var.extra_mark) = { disbaled = true }
   }
+
+  field_options = {
+    # The status row always survives the filter. Its misspelled flag is discarded.
+    status = { include = true, options = { disbaled = true } }
+    body   = { include = var.extra_mark == "bold", options = { disabled = false } }
+  }
+
+  summary_validation_lists = [
+    var.extra_mark == "bold" ? [jsonencode({ size = { max = 100 } })] : [],
+    # This validation always survives concat and its minimum exceeds its maximum.
+    [jsonencode({ size = { min = 8, max = 2 } })],
+  ]
 }
 
 variable "extra_mark" {
@@ -49,6 +61,11 @@ output "normalized_visibility" {
     # Lowercasing DISBALED preserves the typo. The conversion drops it and defaults disabled to false.
     for key in ["DISBALED"] : convert({ (lower(key)) = true }, object({ disabled = optional(bool, false) }))
   ]
+}
+
+output "field_visibility" {
+  type  = list(object({ disabled = optional(bool, false) }))
+  value = values({ for id, field in local.field_options : id => field.options if field.include })
 }
 
 variable "gallery_options" {
@@ -142,6 +159,38 @@ resource "contentful_content_type" "page" {
       validations = [jsonencode({
         # The minimum is later than the maximum by 0.8 nanoseconds.
         dateRange = { min = "2026-01-01T00:00:00.1234567899Z", max = "2026-01-01T00:00:00.1234567891Z" }
+      })]
+    },
+    {
+      id          = "summary"
+      name        = "Summary"
+      type        = "Symbol"
+      required    = false
+      localized   = false
+      validations = concat(local.summary_validation_lists...)
+    },
+    {
+      id        = "excerpt"
+      name      = "Excerpt"
+      type      = "Symbol"
+      required  = false
+      localized = false
+      # Both minima exceed this instance's maximum of 8.
+      validations = [jsonencode(
+        var.extra_mark == "bold"
+        ? { size = { min = 9, max = each.value.max } }
+        : { size = { min = 12, max = each.value.max } }
+      )]
+    },
+    {
+      id        = "footer"
+      name      = "Footer"
+      type      = "RichText"
+      required  = false
+      localized = false
+      validations = [jsonencode({
+        # Both sorted lists contain itlaic, which should be italic.
+        enabledMarks = sort(concat(var.extra_mark == "bold" ? ["bold"] : [], ["itlaic"]))
       })]
     },
     {
