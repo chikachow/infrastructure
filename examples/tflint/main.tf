@@ -35,7 +35,7 @@ locals {
   }
 
   field_options = {
-    # The status row always survives the filter. Its misspelled flag is discarded.
+    # The status row survives filtering and reversal. Its misspelled flag is discarded.
     status = { include = true, options = { disbaled = true } }
     body   = { include = var.extra_mark == "bold", options = { disabled = false } }
   }
@@ -56,6 +56,11 @@ output "mark_visibility" {
   value = local.visibility_by_mark[var.extra_mark]
 }
 
+output "sole_visibility" {
+  type  = object({ disabled = optional(bool, false) })
+  value = one(values(local.visibility_by_mark))
+}
+
 output "normalized_visibility" {
   value = [
     # Lowercasing DISBALED preserves the typo. The conversion drops it and defaults disabled to false.
@@ -63,9 +68,16 @@ output "normalized_visibility" {
   ]
 }
 
+output "trimmed_visibility" {
+  value = [
+    # Trimming the spaces leaves disbaled. The conversion drops it and defaults disabled to false.
+    for key in [" disbaled "] : convert({ (trimspace(key)) = true }, object({ disabled = optional(bool, false) }))
+  ]
+}
+
 output "field_visibility" {
   type  = list(object({ disabled = optional(bool, false) }))
-  value = values({ for id, field in local.field_options : id => field.options if field.include })
+  value = reverse(values({ for id, field in local.field_options : id => field.options if field.include }))
 }
 
 variable "gallery_options" {
@@ -167,7 +179,7 @@ resource "contentful_content_type" "page" {
       type        = "Symbol"
       required    = false
       localized   = false
-      validations = concat(local.summary_validation_lists...)
+      validations = coalescelist(concat(local.summary_validation_lists...), [])
     },
     {
       id        = "excerpt"
