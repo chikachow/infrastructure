@@ -80,6 +80,11 @@ output "field_visibility" {
   value = reverse(values({ for id, field in local.field_options : id => field.options if field.include }))
 }
 
+output "grouped_field_visibility" {
+  type  = list(object({ disabled = optional(bool, false) }))
+  value = { for field in local.field_options : "editor" => field.options... if field.include }["editor"]
+}
+
 variable "gallery_options" {
   type = object({ omitted = optional(bool, false) })
   default = {
@@ -157,10 +162,11 @@ resource "contentful_content_type" "page" {
       type      = "Symbol"
       required  = false
       localized = false
-      validations = values({
+      validations = compact(values({
+        advisory = var.extra_mark == "bold" ? jsonencode({ size = { max = 80 } }) : null
         # The message varies, but the minimum always exceeds the maximum.
         length = jsonencode({ size = { min = 8, max = 2 }, message = "Caption length for ${var.extra_mark}" })
-      })
+      }))
     },
     {
       id        = "releaseDate"
