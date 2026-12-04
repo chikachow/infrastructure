@@ -103,7 +103,7 @@ output "selected_field_visibility" {
 
 output "status_field_visibility" {
   type  = object({ disabled = optional(bool, false) })
-  value = contains(local.selected_field_ids, "status") ? local.field_options.status.options : local.field_options.body.options
+  value = anytrue([for id in local.selected_field_ids : id == "status"]) ? local.field_options.status.options : local.field_options.body.options
 }
 
 variable "gallery_options" {
@@ -242,6 +242,15 @@ resource "contentful_content_type" "page" {
           toset(["code"]),
         )))
       })]
+    },
+    {
+      id        = "rating"
+      name      = "Rating"
+      type      = var.extra_mark == "bold" ? "Integer" : "Number"
+      required  = false
+      localized = false
+      # Regular expressions apply to text fields. Both possible rating types are numeric.
+      validations = [jsonencode({ regexp = { pattern = "^[0-9]+$" } })]
     },
     {
       id        = "wordCount"
