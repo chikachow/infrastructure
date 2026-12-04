@@ -16,11 +16,12 @@ resource "contentful_content_type" "preview" {
   display_field   = "title"
 
   fields = [{
-    id          = "title"
-    name        = "Title"
-    type        = "Symbol"
-    required    = true
-    localized   = false
+    id        = "title"
+    name      = "Title"
+    type      = "Symbol"
+    required  = true
+    localized = false
+    # These bounds are reversed, though the current count produces no preview instance.
     validations = [jsonencode({ size = { min = 20, max = 10 } })]
   }]
 }

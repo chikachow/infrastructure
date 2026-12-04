@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.12, < 2.0"
+  required_version = ">= 1.16, < 2.0"
 
   required_providers {
     contentful = {
@@ -16,15 +16,22 @@ locals {
     type      = "Symbol"
     required  = false
     localized = false
-    disable   = true
+    # The provider expects disabled and drops disable.
+    disable = true
   }
 
   delivery = {
+    # The provider drops ommitted, leaving omitted false.
     internal = { ommitted = true }
   }
 
   visibility_by_field = {
     title = { disabled = false }
+  }
+
+  visibility_by_mark = {
+    # The output selects this row and its declared type drops disbaled.
+    (var.extra_mark) = { disbaled = true }
   }
 }
 
@@ -32,14 +39,28 @@ variable "extra_mark" {
   type = string
 }
 
+output "mark_visibility" {
+  type  = object({ disabled = optional(bool, false) })
+  value = local.visibility_by_mark[var.extra_mark]
+}
+
+output "normalized_visibility" {
+  value = [
+    # Lowercasing DISBALED preserves the typo. The conversion drops it and defaults disabled to false.
+    for key in ["DISBALED"] : convert({ (lower(key)) = true }, object({ disabled = optional(bool, false) }))
+  ]
+}
+
 variable "gallery_options" {
   type = object({ omitted = optional(bool, false) })
   default = {
+    # The declared object drops ommitted and uses the default false.
     ommitted = true
   }
 }
 
 resource "contentful_content_type" "page" {
+  # The subtitle uses these bounds, which require at least 80 and at most 8 characters.
   for_each = { article = { min = 80, max = 8 } }
 
   space_id        = "example"
@@ -51,12 +72,14 @@ resource "contentful_content_type" "page" {
 
   fields = [
     {
-      id          = "title"
-      name        = "Title"
-      type        = "Symbol"
-      required    = true
-      localized   = false
-      disable     = true
+      id        = "title"
+      name      = "Title"
+      type      = "Symbol"
+      required  = true
+      localized = false
+      # The provider expects disabled and drops disable.
+      disable = true
+      # The minimum length exceeds the maximum.
       validations = [jsonencode({ size = { min = 80, max = 8 } })]
     },
     merge(local.subtitle, local.delivery.internal, {
@@ -69,6 +92,7 @@ resource "contentful_content_type" "page" {
       required  = false
       localized = false
       validations = [jsonencode({
+        # The supported mark is italic.
         enabledMarks = [var.extra_mark, "itlaic"]
       })]
     },
@@ -80,8 +104,9 @@ resource "contentful_content_type" "page" {
       localized = false
       omitted   = var.gallery_options.omitted
       items = {
-        type        = "Link"
-        link_type   = "Asset"
+        type      = "Link"
+        link_type = "Asset"
+        # linkContentType restricts Entry links and cannot restrict an Asset link.
         validations = [jsonencode({ linkContentType = ["image"] })]
       }
     },
@@ -92,16 +117,40 @@ resource "contentful_content_type" "page" {
       required  = true
       localized = false
       validations = [
+        # Neither five-character choice meets the eight-character minimum.
         jsonencode({ in = ["draft", "final"] }),
         jsonencode({ size = { min = 8 } }),
       ]
-    }, try(local.visibility_by_field["status"], { disbaled = true })),
+    }, try(local.visibility_by_field["status"], { disbaled = true })), # Terraform drops disbaled from the fallback, leaving disabled false.
     {
-      id          = "wordCount"
-      name        = "Word count"
-      type        = "Integer"
-      required    = false
-      localized   = false
+      id        = "caption"
+      name      = "Caption"
+      type      = "Symbol"
+      required  = false
+      localized = false
+      validations = values({
+        # The message varies, but the minimum always exceeds the maximum.
+        length = jsonencode({ size = { min = 8, max = 2 }, message = "Caption length for ${var.extra_mark}" })
+      })
+    },
+    {
+      id        = "releaseDate"
+      name      = "Release date"
+      type      = "Date"
+      required  = false
+      localized = false
+      validations = [jsonencode({
+        # The minimum is later than the maximum by 0.8 nanoseconds.
+        dateRange = { min = "2026-01-01T00:00:00.1234567899Z", max = "2026-01-01T00:00:00.1234567891Z" }
+      })]
+    },
+    {
+      id        = "wordCount"
+      name      = "Word count"
+      type      = "Integer"
+      required  = false
+      localized = false
+      # The resource supplies a reversed range of 500 to 100.
       validations = [jsonencode({ range = terraform_data.editorial.input.word_count })]
     },
   ]
