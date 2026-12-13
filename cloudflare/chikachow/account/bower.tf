@@ -1,14 +1,13 @@
-# Reuse the team's Passkeys provider without changing login methods for other apps.
 data "cloudflare_zero_trust_access_identity_providers" "bower" {
   account_id = local.account_id
 }
 
 locals {
   bower_hostname = "bower.chikachow.org"
-  bower_passkeys = [
+  bower_passkeys_id = one([
     for idp in data.cloudflare_zero_trust_access_identity_providers.bower.result :
     idp.id if idp.type == "passkeys"
-  ]
+  ])
 }
 
 resource "cloudflare_zero_trust_access_application" "bower" {
@@ -22,7 +21,7 @@ resource "cloudflare_zero_trust_access_application" "bower" {
     uri  = local.bower_hostname
   }]
 
-  allowed_idps               = local.bower_passkeys
+  allowed_idps               = [local.bower_passkeys_id]
   auto_redirect_to_identity  = false
   http_only_cookie_attribute = true
   options_preflight_bypass   = false
@@ -32,14 +31,14 @@ resource "cloudflare_zero_trust_access_application" "bower" {
     precedence = 1
     decision   = "allow"
     include    = [{ email = { email = "s@chikachow.org" } }]
-    require    = [{ login_method = { id = one(local.bower_passkeys) } }]
+    require    = [{ login_method = { id = local.bower_passkeys_id } }]
   }]
 
   lifecycle {
     prevent_destroy = true
 
     precondition {
-      condition     = length(local.bower_passkeys) == 1 && length(compact(local.bower_passkeys)) == 1
+      condition     = local.bower_passkeys_id != null && local.bower_passkeys_id != ""
       error_message = "Bower requires exactly one configured Access Passkeys provider with an ID."
     }
   }
