@@ -52,7 +52,7 @@ output "bower_access_aud" {
 variable "bower_custom_domain_enabled" {
   description = "Publish the custom domain after verifying Access and deploying the private Bower Worker."
   type        = bool
-  default     = false
+  default     = true
 }
 
 resource "cloudflare_workers_custom_domain" "bower" {
