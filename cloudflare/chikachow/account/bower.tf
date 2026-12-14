@@ -64,3 +64,33 @@ resource "cloudflare_workers_custom_domain" "bower" {
   hostname = cloudflare_zero_trust_access_application.bower.domain
   service  = "bower"
 }
+
+resource "cloudflare_ai_gateway" "bower" {
+  account_id = local.account_id
+  id         = "bower"
+
+  authentication             = true
+  collect_logs               = false
+  logpush                    = false
+  cache_invalidate_on_update = true
+  cache_ttl                  = 0
+  rate_limiting_interval     = 0
+  rate_limiting_limit        = 0
+  retry_max_attempts         = 1
+  workers_ai_billing_mode    = "postpaid"
+
+  spend_limits = {
+    enabled = true
+    rules = [{
+      enabled    = true
+      limit      = 10
+      limit_type = "cost"
+      technique  = "fixed"
+      window     = 30 * 24 * 60 * 60
+    }]
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
