@@ -8,7 +8,15 @@ Terraform configuration for Chikachow and related accounts.
 - Shared [modules](modules) for GitHub repositories and rulesets.
 
 [atlantis.yaml](atlantis.yaml) registers the Terraform roots for Atlantis.
-The [TFLint workflow](.github/workflows/tflint.yml) checks each root.
+The [TFLint workflow](.github/workflows/tflint.yml) lints each root and shared
+module and publishes its findings to GitHub code scanning.
+
+To lint an initialized Terraform root with TFLint 0.66.0, run from the repository root:
+
+```sh
+tflint --init
+tflint --chdir=contentful/chikachow/spaces/chikachow/environments/test --config="$PWD/.tflint.hcl"
+```
 
 ## GitHub repository policies
 
