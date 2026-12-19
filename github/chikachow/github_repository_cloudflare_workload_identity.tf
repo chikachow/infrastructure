@@ -4,6 +4,8 @@ module "cloudflare_workload_identity_repository" {
   name       = "cloudflare-workload-identity"
   visibility = "public"
 
+  lifecycle_state = "archived"
+
   default_branch = null
 
   manage_security_and_analysis        = false
