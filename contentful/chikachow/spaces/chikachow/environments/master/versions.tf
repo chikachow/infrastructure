@@ -4,7 +4,7 @@ terraform {
   required_providers {
     contentful = {
       source  = "cysp/contentful"
-      version = "~> 0.3.1"
+      version = "~> 0.4.1"
     }
   }
 }
